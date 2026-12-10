@@ -1,0 +1,96 @@
+# Estimating Functions for Discretely Sampled Diffusion-Type Models
+
+Bo Martin Bibby, Martin Jacobsen and Michael Sørensen, 2010. Chapter 4 of *Handbook of Financial Econometrics*, Volume 1, pp. 203–268. [Local PDF](<../../Finance/FinancialEconometricsHandbook1/CHAPTER-4---Estimating-Functions-for-Disc_2010_Handbook-of-Financial-Econome.pdf>) · [Publisher](https://doi.org/10.1016/B978-0-444-50897-3.50007-9). Page citations below use printed page numbers.
+
+## Why this matters
+
+The likelihood of a discretely observed diffusion requires its finite-time transition density. The drift and diffusion coefficients describe instantaneous behavior and usually do not supply that density in closed form. Bibby, Jacobsen and Sørensen estimate parameters from a few exact implications of the transition, such as its conditional mean and variance. Those implications often cost less to compute than the entire density. The method also exposes which part of the data identifies each parameter, such as the conditional mean for mean reversion or lagged squared returns for latent volatility persistence. This is useful when calibrating a larger model or when a full likelihood fit is sensitive to assumptions about tails.
+
+Three distinctions govern implementation. A moment must be centered at the actual observation gap, which may vary across the sample. Choosing a better predictable instrument can improve efficiency without moving the population root, provided the residual remains centered. Finally, optimum weights for a particular moment basis at a given gap and a moment basis that preserves information as the gap shrinks are different problems.
+
+## From model restrictions to parameter estimates
+
+Observe the solution of $dX_t=b(X_t;\theta)dt+\sigma(X_t;\theta)dW_t$ at deterministic times $t_i$, with gaps $\Delta_i$. Set $v=\sigma^2$ and let $P_{\theta,\Delta}f(x)=E_\theta[f(X_{t+\Delta})\mid X_t=x]$. Write the estimating function and its moment vector as
+$
+G_n(\theta)=\sum_{i=1}^n A(\Delta_i,X_{t_{i-1}};\theta)h(\Delta_i,X_{t_{i-1}},X_{t_i};\theta),
+\qquad h=f(X_{t_i};\theta)-P_{\theta,\Delta_i}f(X_{t_{i-1}};\theta).
+$
+Here $f$ has $N$ components, $A$ is $p\times N$, and the fitted parameter solves $G_n=0$. The Markov property gives conditional mean zero given the past. It remains zero after multiplication by any integrable predictable weight. Solving the equations can give several numerical roots or no admissible root. A large number of moment functions or equations alone does not establish rank or population identification (pp. 206–211, 217–220).
+
+For a stationary sequence with fixed gaps, write $g_i=A_i h_i$. At an identified regular root the covariance of $\sqrt n(\hat\theta-\theta_0)$ is $S^{-1}\Omega S^{-\top}$, with $S=E_{\theta_0}[\partial_{\theta^\top}g_i]$. For a martingale estimating function, $\Omega=E[g_i g_i^\top]$. Otherwise, $\Omega=\sum_{k=-\infty}^\infty\operatorname{Cov}(g_i,g_{i+k})$ when the CLT and summability assumptions apply. The variance of $\hat\theta$ itself is approximately this covariance divided by $n$. Differentiating the estimating equation requires holding the observed values fixed, including when the basis depends on the parameter. Standard regularity conditions include moment bounds, identification, and a nonsingular sensitivity. For a scalar ergodic diffusion with suitable endpoints, the invariant density is proportional to $1/[s(x)v(x)]$, with scale density $s(x)=\exp(-2\int^x b(u)/v(u)\,du)$. This supplies integrals when computing information and projecting moments. The stationary log likelihood consists of the initial log stationary density plus the log transitions. Its sequential scores have conditional mean zero by differentiation of the transition density's normalization. A usable moment basis provides a tractable approximation to that score (pp. 207–209, 213–217).
+
+## Choose and weight finite-time residuals
+
+For fixed $h$, define $D(x)=E_\theta[\partial_{\theta^\top}h\mid x]$ of size $N\times p$ and $V_h(x)=E_\theta[hh^\top\mid x]$. The optimal predictable weight in the class is $A^*(x)=-D(x)^\top V_h(x)^{-1}$, assuming invertible $V_h$. This projects the score on the conditional span of the residuals. Indeed, differentiating $E_\theta[h\mid x]=0$ gives $E_\theta[h\,s_\theta^\top\mid x]=-D(x)$. The resulting information is the sum, or stationary expectation, of $D^\top V_h^{-1}D$. An efficient implementation solves linear systems with $V_h$ and monitors small eigenvalues. A constant invertible premultiplication of the equations preserves roots. So does a parameter-dependent invertible premultiplication applied to the aggregate equations at each candidate value. Neither implies that arbitrary changes in observation-specific weights preserve the sample root (pp. 208–212, 239–245).
+
+The two most readily available residuals use $F(x)=E[y\mid x]$ and $\phi(x)=\operatorname{Var}(y\mid x)$:
+$
+h_1=y-F(x),\qquad h_2=(y-F(x))^2-\phi(x).
+$
+Then $-D^\top=[\partial_\theta F,\partial_\theta\phi]$ by conditional centering. For the optimal quadratic function, $V_{11}=\phi$, $V_{12}=E[(y-F)^3\mid x]$, and $V_{22}=E[(y-F)^4\mid x]-\phi^2$. A mean-only estimating equation retains consistency if that restricted mean is correct and informative. A quadratic equation can estimate parameters appearing only in the variance and needs both the conditional mean and variance to be correct for the stated robustness. Using the approximate coefficients proposed in equation (4.20) avoids simulating the two higher moments and differentiating numerically evaluated moments:
+$
+g_i=
+\frac{\partial_\theta b(x)}{v(x)}[y-F(x)]
++\frac{\partial_\theta v(x)}{2v(x)^2\Delta_i}
+\left[(y-F(x))^2-\phi(x)\right].
+$
+The Gaussian approximation here concerns the **weight**. The exact $F$ and $\phi$ remain in the residuals. Differentiating a Gaussian pseudo-likelihood using the exact $F$ and $\phi$ yields a related weight. Replacing $F$ and $\phi$ themselves with Euler approximations changes the population restriction at fixed $\Delta_i$. Use a common sign for both components of the root equation. The signs of both scalar weights displayed under equation (4.10) differ globally from the projection convention in (4.4), which gives the same roots (pp. 218–220, 240–241, 246–249).
+
+With linear mean reversion $b(x)=\kappa(\theta-x)$, $F(x)=\theta+(x-\theta)e^{-\kappa\Delta}$ regardless of the diffusion coefficient under integrability. For the CIR variance coefficient $\sigma^2x$, set $q=e^{-\kappa\Delta}$. Then
+$
+\phi(x)=\frac{\sigma^2}{\kappa}
+\left[xq(1-q)+\frac{\theta}{2}(1-q)^2\right].
+$
+The conditional density is known for this example, so exact maximum likelihood is a benchmark for the estimating-equation implementation. Without a closed-form density, use model moments from an exact transform or generator. If $L_\theta f=-\lambda_\theta f$, then $P_{\theta,\Delta}f=e^{-\lambda_\theta\Delta}f$ under the generator regularity conditions. CIR uses Laguerre polynomials, and Pearson diffusions with linear drift and quadratic instantaneous variance map polynomial bases into polynomials under the generator. Nonlinear transformations of a known diffusion inherit eigenfunctions by composition. In the target-zone diffusion with $b(x)=-\theta\tan x$ and unit volatility, $\sin x$ is an eigenfunction with eigenvalue $\theta+1/2$. One equation uses $\sin x$ as instrument and $\sin y-e^{-(\theta+1/2)\Delta}\sin x$ as residual. At unit gap its root follows from the ratio of $\sum_i\sin x_i\sin y_i$ to $\sum_i\sin^2 x_i$ when that ratio gives an admissible parameter.
+
+The chapter also discusses Hansen–Scheinkman generator restrictions. Invariance gives $E_\theta[L_\theta f(X)]=0$ when the generator domain and integrability permit. Under reversibility, the generator commutes with the transition operator, so paired functions can satisfy $E[f(X_0)L_\theta k(X_\Delta)-L_\theta f(X_0)k(X_\Delta)]=0$. These can be useful if $P$ is unavailable and the restrictions identify the model. The sample moments need long-run variances when they lack conditional centering. The chapter notes that certain forms also work for subordinated diffusions and hence can be robust to some stochastic sampling schemes (pp. 205–206, 222–229).
+
+## Simulating or projecting missing moments
+
+When only simulation is available, start each conditional simulation at the observed preceding state. Simulate $M$ independent endpoints over the **observation** gap $\Delta$, possibly using a finer numerical step $\delta$. Compute the sample mean of the same $f$ evaluated on the simulated endpoints, and subtract it from $f$ evaluated at the observed endpoint. Equations (3.21)–(3.24) describe the special case of replacing each conditional expectation with an independent average, with independent simulation across observations. Under exact simulation and stated regularity conditions the asymptotic covariance is multiplied by $1+1/M$, since the independent simulation error has conditional variance $1/M$ times that of the data term. This factor is for that construction and does not automatically apply if weights, covariance inverses or centered squared errors are themselves estimated by plug-in simulation. Prefer direct simulation of $E[y]$ and $E[y^2]$ if the equations require raw moments. A weak order $\beta$ scheme requires $\sqrt n\delta^\beta\to0$ for unchanged centering at the root-$n$ scale. A finite nonzero limit can shift the asymptotic mean, and a divergent product leaves discretization bias dominant at the finer scale. A higher-order generator expansion can approximate weights cheaply without these particular centering concerns. Finite-difference moment derivatives are less noisy with common draws across nearby candidate parameters, while different observations still need the independent simulation assumed in the variance calculation (pp. 220–222, 246–249).
+
+With unobserved volatility, conditioning on the most recent return does not make a valid transition model. For the no-leverage setup $dY_t=\sqrt{v_t}\,dW_t$ with $v$ stationary and driven by a Brownian motion independent of $W$, the return is $R_i=\sqrt{I_i}Z_i$, $I_i=\int_{t_{i-1}}^{t_i}v_s\,ds$, with $Z_i$ independent standard normals independent of integrated variances. Raw returns are uncorrelated and the persistence is in squared returns. Let $Z=(R_{i-1}^2,\ldots,R_{i-q}^2)^\top$ in the following projection and write $\beta_\theta=\operatorname{Cov}_\theta(Z)^{-1}\operatorname{Cov}_\theta(Z,R_i^2)$ and $\alpha_\theta=E_\theta[R_i^2]-\beta_\theta^\top E_\theta[Z]$. The residual $e_i=R_i^2-\alpha_\theta-\beta_\theta^\top Z$ is orthogonal in expectation to $(1,Z^\top)^\top$. Use that vector times $e_i$ as the basis and combine the components with a matrix from unconditional sensitivities and the long-run covariance. The procedure needs unconditional moments of a stationary process instead of evaluating a filter separately at every time.
+
+For $k>0$, $\operatorname{Cov}(R_i^2,R_{i+k}^2)=\operatorname{Cov}(I_i,I_{i+k})$, computed as the double integral of $\operatorname{Cov}(v_s,v_t)$ over the two intervals. For lag zero the variance is $3\operatorname{Var}(I_i)+2 E[I_i]^2$. An exponential covariance for $v$ gives the positive lag terms by two integrations of its exponential. The optimal weight for these square-based equations typically needs eighth moments of returns because it uses covariances of products of lagged squares and residuals. It can be found by well-controlled stationary simulation or analytic multitime moments for some CIR and log-OU examples. The paper truncates the covariance sum where mixing permits, but shorter $q$ does not make the residuals martingale differences. Leverage alters the independence used to derive these formulas, and increasing $q$ cannot recover parameters absent from the selected unconditional moments (pp. 231–239).
+
+## Replication evidence
+
+**Jump simulation.** The log increment $U$ is normal diffusion plus independent normal jumps, with cumulant generating function
+$
+K_U(s)=\alpha s+\tfrac12\sigma^2 s^2+\lambda\{\exp(\mu s+\tfrac12\tau^2 s^2)-1\}.
+$
+Draw the Poisson count and conditional Gaussian increment directly at each unit step. Construct the chapter's three residuals from the first two cumulants and $e^y-E[e^y\mid x]$. All covariance entries can be obtained by derivatives of $\exp(K_U(s))$ at 0, 1 and 2. The correct relationship between proportional price drift $\alpha'$ and log drift is $\alpha=\alpha'-\sigma^2/2$ by Itô's formula. The line above (3.39) prints a plus sign. To replicate Table 4.1, simulate 500 paths of 500 unit increments from $X_0=0$, using $(\alpha,\sigma,\lambda,\mu,\tau)=(0.0001,0.1,0.01,1,0.1)$; the table labels across-fit dispersion as standard error. Reported means are $-0.0009,0.0945,0.0155,0.9604,0.2217$ with dispersions $0.0070,0.0180,0.0209,0.5126,0.3156$. The mean fitted jump standard deviation is more than twice its true value. At the simulated rate there are only five jumps in expectation per sample.
+
+There is also a population rank issue that must be resolved before using the example as a validation test. The centered residuals reduce, up to a diagonal rescaling of the exponential residual by $e^x$, to three functions solely of i.i.d. increments. Consequently
+$
+D(x)=\operatorname{diag}(1,1,e^x)D_0,\quad
+V_h(x)=\operatorname{diag}(1,1,e^x)V_0\operatorname{diag}(1,1,e^x).
+$
+After the corresponding factors cancel in $-D^\top V_h^{-1}h$, the five optimally weighted equations span at most three independent sample means. Arbitrary lag-based predictable instruments do not add population identification when the moments at matching parameters are identical for every starting state. The constants cannot identify all five parameters without added moments or restrictions. A reproducibility check should compute the rank of the weight and sensitivity and examine the sensitivity of the apparent root to constraints and initial guesses. The table does not document a root selection rule that resolves this rank deficiency. For an identified extension, add restrictions such as third and fourth cumulants and test rank numerically over the allowed parameter domain (pp. 229–231, Table 4.1).
+
+**U.S. Treasury bills.** Use 307 monthly observations of U.S. one-month T-bill yields from June 1964 through December 1989, annualized and continuously compounded, with $\Delta=1/12$. An early subsample ends in September 1979 and has 184 observations. It ends before the Federal Reserve's October 1979–October 1982 operating regime change. Use decimal yields in the equation, even though the plot labels percentage points. The CKLS drift is $\kappa(\theta-x)$ and its diffusion coefficient is $\sigma x^\gamma$. The generalized CIR (GCIR) drift is $ax^{2\gamma-1}+bx$, with the same form of diffusion coefficient. The published application uses (4.20), using the analytic mean and simulated variance for CKLS and both simulated level moments for GCIR. Simulating GCIR exactly is possible by drawing its CIR transform $Z=X^{2-2\gamma}$ with $\tilde b=(2-2\gamma)b$, $\tilde\sigma^2=(2-2\gamma)^2\sigma^2$ and $\tilde a=(2-2\gamma)a+(2-2\gamma)(1-2\gamma)\sigma^2/2$. Back-transform each endpoint. The simulation step, number of paths and optimization settings are unreported. A numerical solution should bound parameters to preserve the relevant state space and check sensitivity close to $\gamma=1$, where the power transform degenerates. The formula also makes clear which exponent to use in the basis. Positive powers of the CIR variable correspond to powers $X^{(2-2\gamma)m}$, as used in Example 14. The paragraph on p. 252 prints the reverse sign for these powers.
+
+| Model and parameter | June 1964–December 1989 | June 1964–September 1979 |
+|---|---:|---:|
+| CKLS $\theta$ | 0.0735 | 0.0676 |
+| CKLS $\kappa$ | 0.3309 | 0.3376 |
+| CKLS $\sigma$ | 1.0119 | 0.6311 |
+| CKLS $\gamma$ | 1.3833 | 1.2755 |
+| GCIR $a$ | 1.4093 | 0.7571 |
+| GCIR $b$ | −1.2110 | −0.5491 |
+| GCIR $\sigma$ | 0.3905 | 0.2987 |
+| GCIR $\gamma$ | 0.9997 | 0.9997 |
+
+Figures 4.1 and 4.2 show the rate spike above 16% around 1981 and Q–Q diagnostics for the one-step probability integral transforms $P_{\hat\theta}(X_{t_i}\le y_i\mid x_i)$. The early sample looks closer to uniform for both models. In the full sample both Q–Q curves depart systematically from the diagonal. Compare also serial dependence of these transforms and design a bootstrap if formally testing uniformity after parameter estimation. The tables give point estimates and the graphics give in-sample diagnostics. The reported fit comparison provides no formal model selection statistic or out-of-sample performance result (pp. 251–254, Tables 4.2–4.3).
+
+## Small-gap efficiency and a numerical check
+
+The chapter studies the fixed-gap root-$n$ covariance as $\Delta$ becomes small. Its leading drift contribution is proportional to $1/\Delta$, so drift precision scales with elapsed time $n\Delta$. If an estimating function for diffusion parameters retains noise from a first-order state increment, it can throw away the faster diffusion information. The diagonal conditions on $g_0(x,y)=\lim_{\Delta\to0}g(\Delta,x,y)$ are particularly easy to check in one dimension:
+$
+\partial_y g_{0,\mathrm{drift}}(x,x)=\frac{\partial_\theta b(x)}{v(x)},\qquad
+\partial_y g_{0,\mathrm{diff}}(x,x)=0,\qquad
+\partial_{yy}g_{0,\mathrm{diff}}(x,x)=\frac{\partial_\theta v(x)}{v(x)^2}.
+$
+These are sufficient normalized conditions under the chapter's rank, smoothness and integrability assumptions for the parameter blocks. Analytically, the diffusion score comes from the centered quadratic increment, whose conditional variance is order $\Delta^2$. For a $d$-dimensional full diffusion basis, $d$ transformed coordinates and all $d(d+1)/2$ pair products produce the required first and symmetric second derivatives when the derivative matrix is full rank. The fixed-gap results still use $\sqrt n$ when $\Delta>0$ is fixed. In joint high-frequency long-span asymptotics the drift block has rate $\sqrt{n\Delta}$ and the diffusion block $\sqrt n$, under the corresponding asymptotic conditions. Holding the sample count fixed shrinks the calendar span, so it does not improve drift recovery as the mesh gets finer (pp. 254–261, Theorem 2).
+
+Example 14 uses the two bases $x^{2-2\gamma}$ and $x^{4-4\gamma}$ and obtains the explicit four-row estimating function (4.42). To compute the centering, with $Z=X^{2-2\gamma}$ solve the two moment equations $m'_1=\tilde a+\tilde b m_1$ and $m'_2=(2\tilde a+\tilde\sigma^2)m_1+2\tilde b m_2$ over each gap from $(z,z^2)$. Table 4.4 simulates 50 paths of 501 observations per gap at $(a,b,\gamma,\sigma^2)=(1,-1,0.5,1)$. At $\Delta=0.01,0.1,0.5$ the numbers of successful complete fits are 50, 50 and 45. The corresponding means and standard deviations for $a$ are $1.77\ (0.864),1.04\ (0.207),1.22\ (0.335)$. For $\gamma$ they are $0.493\ (0.054),0.494\ (0.050),0.545\ (0.081)$. The means of $\sigma^2$ are $1.00,1.00,0.995$ with dispersions $0.073,0.086,0.087$. This experiment changes sampling interval and sample span together. A complementary test would hold span constant and sample increasingly finely; report failed fits explicitly and preserve time units across designs (pp. 261–262).

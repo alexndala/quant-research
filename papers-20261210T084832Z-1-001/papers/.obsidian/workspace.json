@@ -1,0 +1,207 @@
+{
+  "main": {
+    "id": "bc6ca9d58389c305",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b5669bc46f960af",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a2ddcb719408d235",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "28031864e993139b",
+    "type": "split",
+    "children": [
+      {
+        "id": "1b7a6340c5a8c6bf",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ce6cf9aab96deb29",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c255097e33223932",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "8083d2f715671d48",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "7667cbed693be52d",
+    "type": "split",
+    "children": [
+      {
+        "id": "2b00f8cfc9c6dd40",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e0ad466ba514c403",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "e01d6f3b6975117a",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "848626e06981105e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d2e6b60d7b624502",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "3091cf617e02f0bd",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "a2ddcb719408d235",
+  "lastOpenFiles": [
+    "Coherent Stress Testing: A Bayesian Approach to the Analysis of Financial Stress (Riccardo Rebonato - Coherent Stress Testing_ A Bayesian Approach to the Analysis of Financial Stress-Wiley (2010).pdf).md",
+    "Xpressfeed Technical Guide for Compustat XFFMT (SP Capital IQ - Compustat - Xpressfeed Technical Guide for Compustat XFFMT.pdf).md",
+    "Style Investing: Behavioral Explanations of Stock Market Anomalies (StyleInvesting_Wouters_2006.pdf).md",
+    "Mergers and acquisition valuation (Mergers_Kumar_2016.pdf).md",
+    "S&P Capital IQ Financials Methodology Guide (SP Capital IQ - Capital IQ - Premium Financials - Methodology Guide.pdf).md",
+    "Compustat Point-In-Time and Snapshot North America Product Differences (SP Capital IQ - Compustat - Point-In-Time and Snapshot North America Product Differences.pdf).md",
+    "Transaction Fraud Scoring (Fraud_OxleyJohn2005.pdf).md",
+    "The EHKV Grading System (The EHKV Grading System 2008-06-30.pdf).md",
+    "Credit Limit Optimization (CLO) for Credit Cards (CreditLimits_Desai2005.pdf).md",
+    "The Risk Theory of Profit (Hawley Risk Theory of Profit.pdf).md",
+    "Developments in Non-Expected Utility Theory: The Hunt for a Descriptive Theory of Choice under Risk (Developments in Non- Expected utility Theory.pdf).md",
+    "Ambiguity and Ambiguity Aversion (AmbiguityDecisionTheory_MachinaSiniscalchi_2013.pdf).md",
+    "Taxing Partnership Profits Interests: The Carried Interest Problem (CarriedInterestTaxation_2012.pdf).md",
+    "Two and Twenty: Taxing Partnership Profits in Private Equity Funds (CarriedInterestTaxation_2007.pdf).md",
+    "The Utility Analysis of Choices Involving Risk (The Utility Analysis of Choices Involving Risk.pdf).md",
+    "An Alternative Approach to Cochran’s Theorem (CochranTheorem_Lloyd_1973.pdf).md",
+    "Risk Taking by Mutual Funds as a Response to Incentives (Risk Taking by Mutual Funds as a Response to Incentives.pdf).md",
+    "Neighbors as Negatives: Relative Earnings and Well-Being (Neighbors as Negatives- Relative Earnings and Well Being.pdf).md",
+    "A Survey of Systemic Risk Analytics (SystemicRisk_BisiasFloodLoValavanis_2012.pdf).md",
+    "Forecasting Inflation (Nowcasting_FaustWright_2013.pdf).md"
+  ]
+}
